@@ -1,0 +1,69 @@
+
+"use strict";
+
+// Gadget Hub - Main JavaScript
+
+let cart = [];
+
+const cartButton = document.querySelector(".cart-button");
+
+function updateCartButton() {
+  if (!cartButton) return;
+
+  const totalItems = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
+  cartButton.textContent = `Cart (${totalItems})`;
+}
+
+function addToCart(product) {
+  const existingProduct = cart.find(
+    item => item.id === product.id
+  );
+
+  if (existingProduct) {
+    existingProduct.quantity += 1;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1
+    });
+  }
+
+  updateCartButton();
+}
+
+function removeFromCart(productId) {
+  cart = cart.filter(item => item.id !== productId);
+  updateCartButton();
+}
+
+function getCartTotal() {
+  return cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+}
+
+// Smooth navigation
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", event => {
+    const target = document.querySelector(
+      link.getAttribute("href")
+    );
+
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  });
+});
+
+// Initial cart display
+updateCartButton();
+
+console.log("Gadget Hub website loaded successfully!");
